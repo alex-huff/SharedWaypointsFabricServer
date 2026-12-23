@@ -1,7 +1,6 @@
 package dev.phonis.sharedwaypoints.server;
 
-import dev.phonis.sharedwaypoints.server.commands.CommandWaypoint;
-import dev.phonis.sharedwaypoints.server.commands.internal.SWCommandManager;
+import dev.phonis.sharedwaypoints.server.commands.SWCommandManager;
 import dev.phonis.sharedwaypoints.server.interop.bluemap.BlueMapManager;
 import dev.phonis.sharedwaypoints.server.interop.dynmap.DynmapManager;
 import dev.phonis.sharedwaypoints.server.networking.SWNetworkManager;
@@ -25,7 +24,6 @@ public class SharedWaypointsServer implements DedicatedServerModInitializer
     @Override
     public void onInitializeServer()
     {
-        SWCommandManager.addCommand(new CommandWaypoint());
         SWCommandManager.register();
         PayloadTypeRegistry.serverboundPlay().register(SWPayload.id, SWPayload.codec);
         PayloadTypeRegistry.clientboundPlay().register(SWPayload.id, SWPayload.codec);
